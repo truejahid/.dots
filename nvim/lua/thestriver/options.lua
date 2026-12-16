@@ -1,0 +1,66 @@
+-- Make sure to setup `mapleader` and `maplocalleader` before
+-- loading lazy.nvim so that mappings are correct.
+-- This is also a good place to setup other settings (vim.opt)
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
+
+-- See `:help 'guicursor'`
+vim.opt.guicursor = ""
+
+-- Line numbers and gutter
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.numberwidth = 4
+vim.opt.signcolumn = "yes"
+
+-- Tabs and indentation
+vim.opt.tabstop = 2
+vim.opt.softtabstop = 2
+vim.opt.shiftwidth = 2
+vim.opt.expandtab = true
+vim.opt.smartindent = true
+
+-- See `:help 'clipboard'`
+vim.opt.clipboard:append("unnamedplus")
+
+-- Enable undo/redo changes even after closing and reopening a file
+vim.opt.undofile = true
+vim.opt.swapfile = false
+
+-- Case-insensitive searching UNLESS \C or one or more capital letters in the search term
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.hlsearch = true
+vim.opt.incsearch = true
+
+-- See `:help 'wrap'`
+vim.opt.wrap = false
+
+-- See `:help 'fillchars'`
+vim.opt.fillchars:append({ eob = " " })
+
+-- See `:help 'scrolloff'` and `:help 'sidescrolloff'`
+vim.opt.scrolloff = 8
+vim.opt.sidescrolloff = 8
+
+-- See `:help 'cursorline'` and `:help 'cursorlineopt'`
+vim.opt.cursorline = true
+vim.opt.cursorlineopt = "line"
+vim.api.nvim_create_autocmd("ColorScheme", {
+  callback = function()
+    vim.api.nvim_set_hl(0, "CursorLineSign", { link = "SignColumn" })
+  end,
+})
+
+-- Highlight when yanking (copying) text
+-- See `:help vim.hl.on_yank()`
+vim.api.nvim_create_autocmd('TextYankPost', {
+	desc = "Highlight text briefly on yank",
+	group = vim.api.nvim_create_augroup("YankHighlight", { clear = true }),
+	callback = function()
+		vim.hl.hl_op({
+			higroup = "IncSearch",
+			timeout = 200,
+		})
+	end,
+})
