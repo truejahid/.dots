@@ -7,7 +7,10 @@ return {
     view_options = {
       show_hidden = true,
     },
+    keymaps = {
+      ['<C-h>'] = false,
+      ['<C-l>'] = false,
+    },
   },
-  -- Lazy loading is not recommended because it is very tricky to make it work correctly in all situations.
   lazy = false,
 }
