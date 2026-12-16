@@ -32,7 +32,7 @@ return {
     end
 
     vim.keymap.set('n', '<leader>a', function() harpoon:list():add() end, { desc = 'Harpoon add file' })
-    vim.keymap.set('n', '<C-e>', function() harpoon.ui:toggle_quick_menu(harpoon:list(), { border = 'rounded' }) end, { desc = 'Harpoon menu' })
+    vim.keymap.set('n', '<C-e>', function() harpoon.ui:toggle_quick_menu(harpoon:list(), { title = ' Harpoon ', border = 'rounded', title_pos = 'center', }) end, { desc = 'Harpoon menu' })
     vim.keymap.set('n', '<leader>e', function() open_harpoon_telescope(harpoon:list()) end, { desc = 'Harpoon Telescope [E]xplorer' })
 
     vim.keymap.set('n', '<C-h>', function() harpoon:list():select(1) end, { desc = 'Harpoon file 1' })
