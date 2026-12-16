@@ -51,6 +51,8 @@ SHELL_PKGS=(
   zoxide
   neovim
   tree-sitter-cli
+  ripgrep
+  fd
   tree
 )
 
