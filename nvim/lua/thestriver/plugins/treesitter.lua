@@ -9,6 +9,8 @@ return {
       'c',
       'json',
       'lua',
+      'html',
+      'css',
       'markdown',
       'markdown_inline',
       'python',
