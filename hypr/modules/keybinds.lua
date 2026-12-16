@@ -12,7 +12,7 @@ hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
 
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(programs.fileManager))
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo())
+hl.bind(mainMod .. ' + SHIFT + P', function() hl.dispatch(hl.dsp.window.pseudo({})) hl.dispatch(hl.dsp.window.tag({ tag = 'pseudo' })) end)
 hl.bind(mainMod .. " + CTRL + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 
 -- Move focus with mainMod + arrow keys

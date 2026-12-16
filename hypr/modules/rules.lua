@@ -42,3 +42,13 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+hl.window_rule({
+  name = 'smart-borders',
+  match = {
+    float = false,
+    workspace = 'w[tv1]',
+    tag = 'negative:pseudo',
+  },
+  border_size = 0,
+})
