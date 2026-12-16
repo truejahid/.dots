@@ -1,6 +1,6 @@
 # enable audio services
 systemctl --user enable --now pipewire pipewire-pulse wireplumber
-
+sudo systemctl enable --now power-profiles-daemon.service
 
 [source](https://wiki.archlinux.org/title/Command-line_shell#Changing_your_default_shell)
 

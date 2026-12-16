@@ -4,6 +4,8 @@ SYSTEM_PKGS=(
   base-devel
   linux-lts
   upower
+  power-profiles-daemon
+  python-gobject
 )
 
 GPU_PKGS=(
