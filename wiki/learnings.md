@@ -35,10 +35,6 @@ GRUB_TOP_LEVEL="/boot/vmlinuz-linux"
 kitten themes --reload-in=all Moonfly
 
 
-# remove close icon
-gsettings set org.gnome.desktop.wm.preferences button-layout ':'
-
-
 # Minimize kernel hibernation image size (0 = smallest possible image for faster suspend-to-disk & lower swap usage)
 sudo nvim /etc/tmpfiles.d/hibernation_image_size.conf   # Add: w /sys/power/image_size - - - - 0
 sudo systemd-tmpfiles --create /etc/tmpfiles.d/hibernation_image_size.conf  # Apply immediately (runs at boot automatically)
@@ -154,6 +150,11 @@ gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
 start-hyprland > /dev/null 2>&1
 hyprctl dispatch 'hl.dsp.exit()'
 
+
 # enable services
 systemctl --user enable --now pipewire pipewire-pulse wireplumber
 sudo systemctl enable --now power-profiles-daemon.service
+
+
+# remove close icon
+gsettings set org.gnome.desktop.wm.preferences button-layout ':'
