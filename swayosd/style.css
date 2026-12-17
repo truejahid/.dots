@@ -1,24 +1,24 @@
 window#osd {
-    background-color: #080808; /* Moonfly bg */
-    border: 2px solid #c6c6c6; /* Moonfly fg */
-    border-radius: 0;
+  background-color: #080808; /* Moonfly bg */
+  border: 2px solid #c6c6c6; /* Moonfly fg */
+  border-radius: 0;
 }
 
 window#osd image,
 window#osd label {
-    color: #c6c6c6;            /* Moonfly fg */
+  color: #c6c6c6;            /* Moonfly fg */
 }
 
 window#osd progressbar,
 window#osd trough,
 window#osd progress {
-    border-radius: 0;
+  border-radius: 0;
 }
 
 window#osd trough {
-    background-color: #323437; /* Moonfly dark slate */
+  background-color: #323437; /* Moonfly dark slate */
 }
 
 window#osd progress {
-    background-color: #c6c6c6; /* Moonfly fg */
+  background-color: #c6c6c6; /* Moonfly fg */
 }
