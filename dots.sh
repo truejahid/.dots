@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 mkdir -p ~/.config
 
@@ -22,3 +23,6 @@ ln -sfn ~/.dots/.zshrc ~/.zshrc
 
 rm -rf ~/.zprofile
 ln -sfn ~/.dots/.zprofile ~/.zprofile
+
+rm -rf ~/.config/fontconfig
+ln -sfn ~/.dots/fontconfig ~/.config/fontconfig
