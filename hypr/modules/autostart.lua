@@ -1,6 +1,6 @@
 -- See https://wiki.hypr.land/configuring/core/autostart/
 
-local programs = require("modules.programs")
+-- local programs = require("modules.programs")
 
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
