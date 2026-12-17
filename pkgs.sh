@@ -63,6 +63,18 @@ THEME_PKGS=(
   adw-gtk-theme
 )
 
+LSP_PKGS=(
+  bash-language-server
+  clang
+  vscode-css-languageserver
+  vscode-html-languageserver
+  vscode-json-languageserver
+  lua-language-server
+  marksman
+  pyright
+  taplo-cli
+)
+
 MISC_PKGS=(
   xdg-user-dirs
   wl-clipboard
@@ -81,6 +93,7 @@ ALL_PKGS=(
   "${APP_PKGS[@]}"
   "${SHELL_PKGS[@]}"
   "${THEME_PKGS[@]}"
+  "${LSP_PKGS[@]}"
   "${MISC_PKGS[@]}"
 )
 
