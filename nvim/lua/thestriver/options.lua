@@ -58,14 +58,14 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 -- Highlight when yanking (copying) text
 -- See `:help vim.hl.on_yank()`
 vim.api.nvim_create_autocmd('TextYankPost', {
-	desc = "Highlight text briefly on yank",
-	group = vim.api.nvim_create_augroup("YankHighlight", { clear = true }),
-	callback = function()
-		vim.hl.hl_op({
-			higroup = "IncSearch",
-			timeout = 200,
-		})
-	end,
+  desc = "Highlight text briefly on yank",
+  group = vim.api.nvim_create_augroup("YankHighlight", { clear = true }),
+  callback = function()
+    vim.hl.hl_op({
+      higroup = "IncSearch",
+      timeout = 200,
+    })
+  end,
 })
 
 -- Netrw settings
