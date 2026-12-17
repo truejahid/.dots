@@ -22,5 +22,5 @@ vim.keymap.set('n', 'N', 'Nzzzv', { desc = 'Previous search result and center' }
 -- Uses the black-hole register ("_d) so you can keep pasting the same text
 vim.keymap.set('x', '<leader>p', [["_dP]], { desc = '[P]aste without yanking' })
 
--- Open file explorer (oil.nvim)
-vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
+-- Open netrw file explorer (press Ctrl+^ / Ctrl+6 or :Rex to return to previous file)
+vim.keymap.set('n', '-', '<cmd>Ex<CR>', { desc = 'Open parent directory (netrw)' })

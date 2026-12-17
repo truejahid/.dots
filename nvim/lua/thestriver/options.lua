@@ -67,3 +67,17 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 		})
 	end,
 })
+
+-- Netrw settings
+vim.g.netrw_banner = 0 -- Hide the top help banner
+vim.g.netrw_bufsettings = 'noma nomod nu rnu nobl nowrap ro' -- Enable relative line numbers
+
+-- Hide trailing '/' on folders in netrw
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'netrw',
+  callback = function()
+    vim.opt_local.conceallevel = 2
+    vim.opt_local.concealcursor = 'nvic'
+    vim.fn.matchadd('Conceal', [[/\ze\s*$]], 10, -1, { conceal = '' })
+  end,
+})
