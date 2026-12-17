@@ -19,7 +19,7 @@ return {
       'marksman',
       'pyright',
       'ruff',
-      'taplo',
+      'tombi',
     })
 
     vim.api.nvim_create_autocmd('LspAttach', {

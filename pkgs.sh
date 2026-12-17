@@ -75,7 +75,7 @@ LSP_PKGS=(
   marksman
   pyright
   ruff
-  taplo-cli
+  tombi
 )
 
 MISC_PKGS=(
