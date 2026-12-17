@@ -56,6 +56,14 @@ SHELL_PKGS=(
   tree
 )
 
+FONT_PKGS=(
+  ttf-jetbrains-mono-nerd
+  noto-fonts
+  noto-fonts-cjk
+  noto-fonts-emoji
+  noto-fonts-extra
+)
+
 THEME_PKGS=(
   papirus-icon-theme
   nwg-look
@@ -95,6 +103,7 @@ ALL_PKGS=(
   "${AUDIO_PKGS[@]}"
   "${APP_PKGS[@]}"
   "${SHELL_PKGS[@]}"
+  "${FONT_PKGS[@]}"
   "${THEME_PKGS[@]}"
   "${LSP_PKGS[@]}"
   "${MISC_PKGS[@]}"
