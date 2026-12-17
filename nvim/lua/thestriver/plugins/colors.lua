@@ -4,8 +4,12 @@ return {
   lazy = false,
   priority = 1000,
   config = function()
-    vim.g.moonflyItalics = false
     vim.g.moonflyTransparent = true
+    vim.g.moonflyNormalFloat = true
+    vim.o.winborder = "rounded"
+    vim.g.moonflyNormalPmenu = true
+    vim.o.pumborder = "rounded"
+    vim.g.moonflyItalics = false
     vim.cmd.colorscheme('moonfly')
     vim.api.nvim_set_hl(0, 'TelescopeSelection', { bg = 'NONE', bold = true })
   end,
