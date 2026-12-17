@@ -19,10 +19,10 @@ rm -rf ~/.config/swayosd
 ln -sfn ~/.dots/swayosd ~/.config/swayosd
 
 rm -rf ~/.zshrc
-ln -sfn ~/.dots/.zshrc ~/.zshrc
+ln -sfn ~/.dots/zsh/.zshrc ~/.zshrc
 
 rm -rf ~/.zprofile
-ln -sfn ~/.dots/.zprofile ~/.zprofile
+ln -sfn ~/.dots/zsh/.zprofile ~/.zprofile
 
 rm -rf ~/.config/fontconfig
 ln -sfn ~/.dots/fontconfig ~/.config/fontconfig
