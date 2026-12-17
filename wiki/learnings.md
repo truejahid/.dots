@@ -1,7 +1,3 @@
-# enable audio services
-systemctl --user enable --now pipewire pipewire-pulse wireplumber
-sudo systemctl enable --now power-profiles-daemon.service
-
 [source](https://wiki.archlinux.org/title/Command-line_shell#Changing_your_default_shell)
 
 # to list all installed shell
@@ -157,3 +153,7 @@ gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
 # start and exit hyprland
 start-hyprland > /dev/null 2>&1
 hyprctl dispatch 'hl.dsp.exit()'
+
+# enable services
+systemctl --user enable --now pipewire pipewire-pulse wireplumber
+sudo systemctl enable --now power-profiles-daemon.service
