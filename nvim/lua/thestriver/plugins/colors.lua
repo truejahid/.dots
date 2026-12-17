@@ -11,6 +11,7 @@ return {
     vim.o.pumborder = "rounded"
     vim.g.moonflyItalics = false
     vim.cmd.colorscheme('moonfly')
-    vim.api.nvim_set_hl(0, 'TelescopeSelection', { bg = 'NONE', bold = true })
+    vim.api.nvim_set_hl(0, 'TelescopeSelection', { link = 'CursorLine' })
+    vim.api.nvim_set_hl(0, 'BlinkCmpMenuSelection', { link = 'CursorLine' })
   end,
 }

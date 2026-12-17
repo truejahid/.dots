@@ -12,7 +12,7 @@ return {
     vim.api.nvim_create_autocmd('FileType', {
       pattern = 'harpoon',
       callback = function()
-        vim.wo.cursorline = false
+        vim.wo.cursorline = true
         vim.wo.winhighlight = 'Normal:Normal,FloatBorder:TelescopeBorder,FloatTitle:TelescopeTitle'
       end,
     })
