@@ -81,3 +81,6 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.fn.matchadd('Conceal', [[/\ze\s*$]], 10, -1, { conceal = '' })
   end,
 })
+
+-- Refresh statusline immediately when gitsigns updates
+vim.api.nvim_create_autocmd('User', { pattern = 'GitSignsUpdate', command = 'redrawstatus', })
