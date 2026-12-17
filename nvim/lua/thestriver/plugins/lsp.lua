@@ -18,6 +18,7 @@ return {
       'lua_ls',
       'marksman',
       'pyright',
+      'ruff',
       'taplo',
     })
 
@@ -27,6 +28,11 @@ return {
         vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { buffer = buf, desc = 'Goto Definition' })
         vim.keymap.set('n', '<leader>f', vim.lsp.buf.format, { buffer = buf, desc = 'Format buffer' })
       end,
+    })
+
+    vim.diagnostic.config({
+      virtual_text = true,
+      severity_sort = true,
     })
   end,
 }

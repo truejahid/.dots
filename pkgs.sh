@@ -65,6 +65,8 @@ THEME_PKGS=(
 
 LSP_PKGS=(
   bash-language-server
+  shellcheck
+  shfmt
   clang
   vscode-css-languageserver
   vscode-html-languageserver
@@ -72,6 +74,7 @@ LSP_PKGS=(
   lua-language-server
   marksman
   pyright
+  ruff
   taplo-cli
 )
 
