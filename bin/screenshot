@@ -9,7 +9,7 @@ mkdir -p "$DIR"
 OUTPUT_FILE="$DIR/screenshot-$(date +%F_%H-%M-%S).png"
 
 select_region() {
-	slurp -w 1 -c '#c6c6c6ee' -b '#08080888' -s '#00000000'
+  slurp -w 1 -c '#c6c6c6ee' -b '#08080888' -s '#00000000'
 }
 
 # Use the passed argument as the mode, defaulting to 'area' if none is given
@@ -17,23 +17,23 @@ MODE="${1:-area}"
 
 # Execute the capture workflow matching the requested mode
 case "$MODE" in
-	area)
-		REGION=$(select_region) || exit 0
-		grim -g "$REGION" "$OUTPUT_FILE"
-		wl-copy <"$OUTPUT_FILE"
-		;;
-	full)
-		grim "$OUTPUT_FILE"
-		wl-copy <"$OUTPUT_FILE"
-		;;
-	ocr)
-		REGION=$(select_region) || exit 0
-		EXTRACTED_TEXT=$(grim -g "$REGION" - | tesseract stdin stdout 2>/dev/null)
-		[[ -z "${EXTRACTED_TEXT//[[:space:]]/}" ]] && exit 1
-		printf '%s' "$EXTRACTED_TEXT" | wl-copy
-		;;
-	*)
-		echo "Usage: $(basename "$0") [area|full|ocr]" >&2
-		exit 1
-		;;
+  area)
+    REGION=$(select_region) || exit 0
+    grim -g "$REGION" "$OUTPUT_FILE"
+    wl-copy <"$OUTPUT_FILE"
+    ;;
+  full)
+    grim "$OUTPUT_FILE"
+    wl-copy <"$OUTPUT_FILE"
+    ;;
+  ocr)
+    REGION=$(select_region) || exit 0
+    EXTRACTED_TEXT=$(grim -g "$REGION" - | tesseract stdin stdout 2>/dev/null)
+    [[ -z "${EXTRACTED_TEXT//[[:space:]]/}" ]] && exit 1
+    printf '%s' "$EXTRACTED_TEXT" | wl-copy
+    ;;
+  *)
+    echo "Usage: $(basename "$0") [area|full|ocr]" >&2
+    exit 1
+    ;;
 esac
