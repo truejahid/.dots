@@ -40,7 +40,7 @@ vim.opt.wrap = false
 vim.opt.fillchars:append({ eob = " " })
 
 -- See `:help 'statusline'`
-vim.opt.statusline = " %<%f %h%m%r%=%-14.(%l,%c%V%) %P "
+vim.opt.statusline = " %<%t %h%m%r %{get(b:,'gitsigns_head','')} %{get(b:,'gitsigns_status','')}%=%-14.(%l,%c%V%) %p%% "
 
 -- See `:help 'scrolloff'` and `:help 'sidescrolloff'`
 vim.opt.scrolloff = 8
