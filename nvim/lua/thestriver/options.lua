@@ -39,6 +39,9 @@ vim.opt.wrap = false
 -- See `:help 'fillchars'`
 vim.opt.fillchars:append({ eob = " " })
 
+-- See `:help 'statusline'`
+vim.opt.statusline = " %<%f %h%m%r%=%-14.(%l,%c%V%) %P "
+
 -- See `:help 'scrolloff'` and `:help 'sidescrolloff'`
 vim.opt.scrolloff = 8
 vim.opt.sidescrolloff = 8
