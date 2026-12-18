@@ -24,8 +24,3 @@ vim.keymap.set('x', '<leader>p', [["_dP]], { desc = 'Paste without yanking' })
 
 -- Open netrw file explorer (press Ctrl+^ / Ctrl+6 or :Rex to return to previous file)
 vim.keymap.set('n', '-', '<cmd>Ex<CR>', { desc = 'Open parent directory (netrw)' })
-
--- Format current buffer using attached LSP
-vim.keymap.set('n', '<leader>f', function()
-  vim.lsp.buf.format({ async = true })
-end, { desc = 'Format buffer' })
