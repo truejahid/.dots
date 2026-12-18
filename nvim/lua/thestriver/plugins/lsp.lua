@@ -26,7 +26,6 @@ return {
       callback = function(args)
         local buf = args.buf
         vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { buffer = buf, desc = 'Goto Definition' })
-        vim.keymap.set('n', '<leader>f', vim.lsp.buf.format, { buffer = buf, desc = 'Format buffer' })
       end,
     })
 
