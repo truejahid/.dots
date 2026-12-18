@@ -84,3 +84,12 @@ vim.api.nvim_create_autocmd('FileType', {
 
 -- Refresh statusline immediately when gitsigns updates
 vim.api.nvim_create_autocmd('User', { pattern = 'GitSignsUpdate', command = 'redrawstatus', })
+
+-- Ensure consistent padding around floating window titles
+local open_win = vim.api.nvim_open_win
+vim.api.nvim_open_win = function(b, e, cfg)
+  if type(cfg.title) == "string" and cfg.title ~= "" then
+    cfg.title = " " .. vim.trim(cfg.title) .. " "
+  end
+  return open_win(b, e, cfg)
+end
