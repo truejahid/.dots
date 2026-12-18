@@ -24,7 +24,7 @@ require("lazy").setup({
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
   install = { colorscheme = { "moonfly" } },
-  ui = { border = "rounded" },
+  ui = { title = 'lazy.nvim', border = 'rounded', title_pos = 'center', },
   -- automatically check for plugin updates
   checker = { enabled = true },
 })
