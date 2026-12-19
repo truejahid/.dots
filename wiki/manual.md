@@ -170,19 +170,19 @@ mount -a
 chmod 750 /.snapshots
 ```
 
-Configure retention limits (holds up to 29 automatic snapshots):
+Configure lean retention limits (holds up to 10 automatic `pacman` snapshots and disables redundant timeline snapshots):
 ```bash
 vim /etc/snapper/configs/root
 ```
 ```ini
 NUMBER_CLEANUP="yes"
-NUMBER_LIMIT="10"
-NUMBER_LIMIT_IMPORTANT="5"
-TIMELINE_CREATE="yes"
+NUMBER_LIMIT="6"
+NUMBER_LIMIT_IMPORTANT="4"
+TIMELINE_CREATE="no"
 TIMELINE_CLEANUP="yes"
-TIMELINE_LIMIT_HOURLY="5"
-TIMELINE_LIMIT_DAILY="7"
-TIMELINE_LIMIT_WEEKLY="2"
+TIMELINE_LIMIT_HOURLY="0"
+TIMELINE_LIMIT_DAILY="0"
+TIMELINE_LIMIT_WEEKLY="0"
 TIMELINE_LIMIT_MONTHLY="0"
 TIMELINE_LIMIT_YEARLY="0"
 EMPTY_PRE_POST_CLEANUP="yes"
@@ -215,7 +215,7 @@ ConditionKernelCommandLine=!systemd.volatile
 grub-install --target=x86_64-efi --efi-directory=/efi --bootloader-id=GRUB
 grub-mkconfig -o /boot/grub/grub.cfg
 
-systemctl enable NetworkManager snapper-timeline.timer snapper-cleanup.timer grub-btrfsd.service
+systemctl enable NetworkManager snapper-cleanup.timer grub-btrfsd.service
 
 exit
 umount -R /mnt
@@ -287,6 +287,7 @@ sudo systemctl start grub-btrfsd.service
 ### 3. Snapper Cheatsheet
 ```bash
 sudo snapper -c root list                          # List snapshots
+sudo snapper -c root get-config                    # Print active config
 sudo snapper -c root create -d "<description>"     # Create permanent snapshot
 sudo snapper -c root delete <ID>                   # Delete snapshot (or range: 1-10)
 sudo snapper -c root diff <ID1>..<ID2> <file>      # Diff a file between snapshots
