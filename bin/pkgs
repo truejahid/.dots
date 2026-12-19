@@ -2,72 +2,72 @@
 set -euo pipefail
 
 SYSTEM_PKGS=(
-	linux-lts
-	base-devel
-	upower
-	power-profiles-daemon
-	python-gobject
+  linux-lts
+  base-devel
+  upower
+  power-profiles-daemon
+  python-gobject
 )
 
 GPU_PKGS=(
-	mesa
-	vulkan-radeon
+  mesa
+  vulkan-radeon
 )
 
 AUDIO_PKGS=(
-	pipewire
-	pipewire-pulse
-	pipewire-alsa
-	pipewire-jack
-	wireplumber
-	pavucontrol
+  pipewire
+  pipewire-pulse
+  pipewire-alsa
+  pipewire-jack
+  wireplumber
+  pavucontrol
 )
 
 FONT_PKGS=(
-	ttf-jetbrains-mono-nerd
-	noto-fonts
-	noto-fonts-cjk
-	noto-fonts-emoji
-	noto-fonts-extra
+  ttf-jetbrains-mono-nerd
+  noto-fonts
+  noto-fonts-cjk
+  noto-fonts-emoji
+  noto-fonts-extra
 )
 
 SHELL_PKGS=(
-	tmux
-	git
-	github-cli
-	fzf
-	zoxide
-	neovim
-	tree-sitter-cli
-	ripgrep
-	fd
-	tree
+  tmux
+  git
+  github-cli
+  fzf
+  zoxide
+  neovim
+  tree-sitter-cli
+  ripgrep
+  fd
+  tree
 )
 
 HYPRLAND_PKGS=(
-	hyprland
-	xdg-desktop-portal-hyprland
-	brightnessctl
-	playerctl
-	hypridle
-	hyprlock
-	hyprsunset
+  hyprland
+  xdg-desktop-portal-hyprland
+  brightnessctl
+  playerctl
+  hypridle
+  hyprlock
+  hyprsunset
 )
 
 THEME_PKGS=(
-	papirus-icon-theme
-	nwg-look
-	qt6ct
-	adw-gtk-theme
+  papirus-icon-theme
+  nwg-look
+  qt6ct
+  adw-gtk-theme
 )
 
 APP_PKGS=(
-	firefox
-	kitty
-	thunar
-	mpv
-	imv
-	obs-studio
+  firefox
+  kitty
+  thunar
+  mpv
+  imv
+  obs-studio
 )
 
 LSP_PKGS=(
@@ -86,26 +86,26 @@ LSP_PKGS=(
 )
 
 MISC_PKGS=(
-	xdg-user-dirs
-	wl-clipboard
-	slurp
-	grim
-	tesseract
-	tesseract-data-eng
-	swayosd
+  xdg-user-dirs
+  wl-clipboard
+  slurp
+  grim
+  tesseract
+  tesseract-data-eng
+  swayosd
 )
 
 ALL_PKGS=(
-	"${SYSTEM_PKGS[@]}"
-	"${GPU_PKGS[@]}"
-	"${AUDIO_PKGS[@]}"
-	"${FONT_PKGS[@]}"
-	"${SHELL_PKGS[@]}"
-	"${HYPRLAND_PKGS[@]}"
-	"${THEME_PKGS[@]}"
-	"${APP_PKGS[@]}"
-	"${LSP_PKGS[@]}"
-	"${MISC_PKGS[@]}"
+  "${SYSTEM_PKGS[@]}"
+  "${GPU_PKGS[@]}"
+  "${AUDIO_PKGS[@]}"
+  "${FONT_PKGS[@]}"
+  "${SHELL_PKGS[@]}"
+  "${HYPRLAND_PKGS[@]}"
+  "${THEME_PKGS[@]}"
+  "${APP_PKGS[@]}"
+  "${LSP_PKGS[@]}"
+  "${MISC_PKGS[@]}"
 )
 
 sudo pacman -Syu --needed "${ALL_PKGS[@]}"
