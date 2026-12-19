@@ -1,28 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-mkdir -p ~/.config
+mkdir -p "$HOME/.config"
 
-rm -rf ~/.config/kitty
-ln -sfn ~/.dots/kitty ~/.config/kitty
+rm -rf "$HOME/.config/kitty"
+ln -sfn "$HOME/.dots/kitty" "$HOME/.config/kitty"
 
-rm -rf ~/.config/fontconfig
-ln -sfn ~/.dots/fontconfig ~/.config/fontconfig
+rm -rf "$HOME/.config/fontconfig"
+ln -sfn "$HOME/.dots/fontconfig" "$HOME/.config/fontconfig"
 
-rm -rf ~/.config/hypr
-ln -sfn ~/.dots/hypr ~/.config/hypr
+rm -rf "$HOME/.config/hypr"
+ln -sfn "$HOME/.dots/hypr" "$HOME/.config/hypr"
 
-rm -rf ~/.config/swayosd
-ln -sfn ~/.dots/swayosd ~/.config/swayosd
+rm -rf "$HOME/.config/swayosd"
+ln -sfn "$HOME/.dots/swayosd" "$HOME/.config/swayosd"
 
-rm -rf ~/.config/nvim
-ln -sfn ~/.dots/nvim ~/.config/nvim
+rm -rf "$HOME/.config/nvim"
+ln -sfn "$HOME/.dots/nvim" "$HOME/.config/nvim"
 
-rm -rf ~/.config/tmux
-ln -sfn ~/.dots/tmux ~/.config/tmux
+rm -rf "$HOME/.config/tmux"
+ln -sfn "$HOME/.dots/tmux" "$HOME/.config/tmux"
 
-rm -rf ~/.zshrc
-ln -sfn ~/.dots/zsh/.zshrc ~/.zshrc
+rm -rf "$HOME/.zshrc"
+ln -sfn "$HOME/.dots/zsh/.zshrc" "$HOME/.zshrc"
 
-rm -rf ~/.zprofile
-ln -sfn ~/.dots/zsh/.zprofile ~/.zprofile
+rm -rf "$HOME/.zprofile"
+ln -sfn "$HOME/.dots/zsh/.zprofile" "$HOME/.zprofile"
