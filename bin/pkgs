@@ -56,8 +56,6 @@ HYPRLAND_PKGS=(
 
 THEME_PKGS=(
   papirus-icon-theme
-  nwg-look
-  qt6ct
   adw-gtk-theme
 )
 
