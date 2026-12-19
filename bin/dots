@@ -3,26 +3,19 @@ set -euo pipefail
 
 mkdir -p "$HOME/.config"
 
-rm -rf "$HOME/.config/kitty"
-ln -sfn "$HOME/.dots/kitty" "$HOME/.config/kitty"
+link() {
+  local source="$1"
+  local target="$2"
 
-rm -rf "$HOME/.config/fontconfig"
-ln -sfn "$HOME/.dots/fontconfig" "$HOME/.config/fontconfig"
+  rm -rf "$target"
+  ln -sfn "$source" "$target"
+}
 
-rm -rf "$HOME/.config/hypr"
-ln -sfn "$HOME/.dots/hypr" "$HOME/.config/hypr"
-
-rm -rf "$HOME/.config/swayosd"
-ln -sfn "$HOME/.dots/swayosd" "$HOME/.config/swayosd"
-
-rm -rf "$HOME/.config/nvim"
-ln -sfn "$HOME/.dots/nvim" "$HOME/.config/nvim"
-
-rm -rf "$HOME/.config/tmux"
-ln -sfn "$HOME/.dots/tmux" "$HOME/.config/tmux"
-
-rm -rf "$HOME/.zshrc"
-ln -sfn "$HOME/.dots/zsh/.zshrc" "$HOME/.zshrc"
-
-rm -rf "$HOME/.zprofile"
-ln -sfn "$HOME/.dots/zsh/.zprofile" "$HOME/.zprofile"
+link  "$HOME/.dots/kitty"          "$HOME/.config/kitty"
+link  "$HOME/.dots/fontconfig"     "$HOME/.config/fontconfig"
+link  "$HOME/.dots/hypr"           "$HOME/.config/hypr"
+link  "$HOME/.dots/swayosd"        "$HOME/.config/swayosd"
+link  "$HOME/.dots/nvim"           "$HOME/.config/nvim"
+link  "$HOME/.dots/tmux"           "$HOME/.config/tmux"
+link  "$HOME/.dots/zsh/.zshrc"     "$HOME/.zshrc"
+link  "$HOME/.dots/zsh/.zprofile"  "$HOME/.zprofile"
