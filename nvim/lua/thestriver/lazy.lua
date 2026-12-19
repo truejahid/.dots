@@ -17,6 +17,6 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
   spec = { import = "thestriver.plugins" },
   install = { colorscheme = { "moonfly" } },
-  ui = { title = "lazy.nvim", border = "rounded", title_pos = "center" },
+  ui = { title = " lazy.nvim ", border = "rounded", title_pos = "center" },
   checker = { enabled = true },
 })

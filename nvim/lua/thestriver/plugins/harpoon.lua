@@ -32,7 +32,7 @@ return {
     vim.keymap.set("n", "<leader>sm", function() open_harpoon_telescope(harpoon:list()) end, { desc = "Search marks" })
     vim.keymap.set("n", "<C-e>", function()
       harpoon.ui:toggle_quick_menu(harpoon:list(), {
-        title = "Harpoon",
+        title = " Harpoon ",
         border = "rounded",
         title_pos = "center",
       })
