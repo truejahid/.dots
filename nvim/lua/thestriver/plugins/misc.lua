@@ -1,6 +1,9 @@
 return {
   {
     "stevearc/oil.nvim",
+    keys = {
+      { "-", "<CMD>Oil<CR>", mode = "n", desc = "Open oil.nvim" }
+    },
     opts = {
       use_default_keymaps = false,
       keymaps = {
@@ -16,7 +19,7 @@ return {
         ["g."] = { "actions.toggle_hidden", mode = "n" },
       },
       view_options = {
-        show_hidden = true
+        show_hidden = true,
       }
     },
     dependencies = { { "nvim-mini/mini.icons", opts = {} } },
