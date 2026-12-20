@@ -1,8 +1,9 @@
 return {
   {
     "stevearc/oil.nvim",
+    lazy = false,
     keys = {
-      { "-", "<CMD>Oil<CR>", mode = "n", desc = "Open oil.nvim" }
+      { "-", "<CMD>Oil<CR>", mode = "n", desc = "Open oil.nvim" },
     },
     opts = {
       use_default_keymaps = false,
@@ -20,8 +21,7 @@ return {
       },
       view_options = {
         show_hidden = true,
-      }
+      },
     },
-    lazy = false,
-  }
+  },
 }
