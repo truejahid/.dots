@@ -52,16 +52,4 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
-vim.g.netrw_banner = 0
-vim.g.netrw_bufsettings = "noma nomod nu rnu nobl nowrap ro"
-
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "netrw",
-  callback = function()
-    vim.opt_local.conceallevel = 2
-    vim.opt_local.concealcursor = "nvic"
-    vim.fn.matchadd("Conceal", [[/\ze\s*$]], 10, -1, { conceal = "" })
-  end,
-})
-
 vim.api.nvim_create_autocmd("User", { pattern = "GitSignsUpdate", command = "redrawstatus" })
