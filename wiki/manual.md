@@ -170,19 +170,19 @@ mount -a
 chmod 750 /.snapshots
 ```
 
-Configure retention limits (holds up to 29 automatic snapshots):
+Configure balanced retention limits (holds up to 47 automatic snapshots: 10 regular + 5 critical `pacman` pairs, plus 6 hourly, 7 daily, and 4 weekly timeline checkpoints):
 ```bash
 vim /etc/snapper/configs/root
 ```
 ```ini
 NUMBER_CLEANUP="yes"
-NUMBER_LIMIT="10"
-NUMBER_LIMIT_IMPORTANT="5"
+NUMBER_LIMIT="20"
+NUMBER_LIMIT_IMPORTANT="10"
 TIMELINE_CREATE="yes"
 TIMELINE_CLEANUP="yes"
-TIMELINE_LIMIT_HOURLY="5"
+TIMELINE_LIMIT_HOURLY="6"
 TIMELINE_LIMIT_DAILY="7"
-TIMELINE_LIMIT_WEEKLY="2"
+TIMELINE_LIMIT_WEEKLY="4"
 TIMELINE_LIMIT_MONTHLY="0"
 TIMELINE_LIMIT_YEARLY="0"
 EMPTY_PRE_POST_CLEANUP="yes"
@@ -215,7 +215,8 @@ ConditionKernelCommandLine=!systemd.volatile
 grub-install --target=x86_64-efi --efi-directory=/efi --bootloader-id=GRUB
 grub-mkconfig -o /boot/grub/grub.cfg
 
-systemctl enable NetworkManager snapper-timeline.timer snapper-cleanup.timer grub-btrfsd.service
+systemctl enable NetworkManager snapper-timeline.timer snapper-cleanup.timer \
+  btrfs-scrub@-.timer grub-btrfsd.service
 
 exit
 umount -R /mnt
@@ -238,6 +239,7 @@ sudo snapper -c root list
 Quick checks:
 - **Snapshot boot:** Reboot, select `Base system` from the GRUB snapshots menu, and run `findmnt /` (should show `FSTYPE=overlay` and `OPTIONS=rw`).
 - **Hibernation:** From a normal boot, run `systemctl hibernate` and power back on to confirm your session restores cleanly.
+- **Timers:** Confirm Snapper and monthly Btrfs scrub timers are scheduled with `systemctl list-timers 'snapper*' 'btrfs-scrub*'`.
 
 ---
 
@@ -284,11 +286,17 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 sudo systemctl start grub-btrfsd.service
 ```
 
-### 3. Snapper Cheatsheet
+### 3. BIOS Note: Silencing `EFI_VOLUME_FULL` on Snapshot Boots
+If booting from the GRUB snapshots submenu prints a cosmetic `EFI stub: WARNING: Failed to measure data for event 1: 0x800000000000000b`, the firmware's UEFI TPM event log buffer is overflowing due to `grub-btrfs.cfg` size. On a standalone Arch install (no Windows 11 / BitLocker or TPM-backed LUKS), disable **TPM On** / **TPM State** under **BIOS -> Security -> TPM Security** to silence it permanently.
+
+### 4. Snapper & Btrfs Maintenance Cheatsheet
 ```bash
 sudo snapper -c root list                          # List snapshots
+sudo snapper -c root get-config                    # Print active config
 sudo snapper -c root create -d "<description>"     # Create permanent snapshot
 sudo snapper -c root delete <ID>                   # Delete snapshot (or range: 1-10)
 sudo snapper -c root diff <ID1>..<ID2> <file>      # Diff a file between snapshots
 sudo snapper -c root undochange <ID1>..<ID2> <file> # Revert a file live
+sudo btrfs filesystem usage /                      # Check unallocated space & chunk health
+sudo btrfs scrub status /                          # Check last monthly scrub result
 ```
