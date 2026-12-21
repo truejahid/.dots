@@ -21,8 +21,8 @@ SNAPSHOT_PKGS=(
 )
 
 SYSTEM_PKGS=(
-  linux-lts
   base-devel
+  linux-lts
   upower
   power-profiles-daemon
   python-gobject
