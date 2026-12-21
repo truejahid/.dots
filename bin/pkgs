@@ -56,7 +56,6 @@ SHELL_PKGS=(
   git
   github-cli
   fzf
-  zoxide
   neovim
   tree-sitter-cli
   ripgrep

@@ -20,5 +20,3 @@ bindkey -M vicmd "^e" edit-command-line
 
 export FZF_DEFAULT_OPTS="--highlight-line --color=bg+:#1c1c1c"
 source <(fzf --zsh)
-
-eval "$(zoxide init zsh)"
