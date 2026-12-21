@@ -27,9 +27,9 @@ vim.opt.incsearch = true
 vim.opt.wrap = false
 
 vim.opt.shortmess:append("I")
-vim.opt.fillchars:append({ eob = " " })
+vim.opt.fillchars = { eob = " " }
 
-vim.opt.statusline = " %<%t %h%m%r %{get(b:,'gitsigns_head','')} %{get(b:,'gitsigns_status','')}%=%-14.(%l,%c%V%) %p%% "
+vim.opt.statusline = "%<%t %h%m%r %{get(b:,'gitsigns_head','')} %{get(b:,'gitsigns_status','')}%=%-14.(%l,%c%V%) %p%%"
 
 vim.opt.scrolloff = 8
 vim.opt.sidescrolloff = 8
