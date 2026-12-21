@@ -11,12 +11,18 @@ return {
   {
     'saghen/blink.cmp',
     version = '1.*',
+    event = { "InsertEnter", "CmdlineEnter" },
     opts = {
       keymap = { preset = 'default' },
 
       completion = {
-        ghost_text = { enabled = false },
+        menu = {
+          draw = {
+            treesitter = { "lsp" },
+          },
+        },
         documentation = { auto_show = true },
+        ghost_text = { enabled = false },
       },
 
       signature = {
