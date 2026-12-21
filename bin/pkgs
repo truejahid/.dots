@@ -1,6 +1,25 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+BASE_PKGS=(
+  base
+  linux
+  linux-firmware
+  amd-ucode
+  btrfs-progs
+  grub
+  efibootmgr
+  networkmanager
+  sudo
+)
+
+SNAPSHOT_PKGS=(
+  snapper
+  snap-pac
+  grub-btrfs
+  inotify-tools
+)
+
 SYSTEM_PKGS=(
   linux-lts
   base-devel
@@ -32,6 +51,7 @@ FONT_PKGS=(
 )
 
 SHELL_PKGS=(
+  zsh
   tmux
   git
   github-cli
@@ -94,6 +114,8 @@ MISC_PKGS=(
 )
 
 ALL_PKGS=(
+  "${BASE_PKGS[@]}"
+  "${SNAPSHOT_PKGS[@]}"
   "${SYSTEM_PKGS[@]}"
   "${GPU_PKGS[@]}"
   "${AUDIO_PKGS[@]}"

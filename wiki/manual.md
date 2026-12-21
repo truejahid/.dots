@@ -88,7 +88,7 @@ swapon /dev/nvme0n1p2
 
 ```bash
 pacstrap -K /mnt base linux linux-firmware amd-ucode btrfs-progs grub efibootmgr \
-  networkmanager vim zsh sudo snapper snap-pac grub-btrfs inotify-tools
+  networkmanager nvim zsh sudo snapper snap-pac grub-btrfs inotify-tools
 
 genfstab -U /mnt >> /mnt/etc/fstab
 arch-chroot /mnt
