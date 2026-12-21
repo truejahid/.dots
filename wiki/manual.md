@@ -4,7 +4,7 @@ A clean, single-pass Arch Linux installation designed for UEFI systems with Btrf
 
 - **Boot & Snapshots:** 1 GB FAT32 EFI partition mounted at `/efi` so `/boot` stays inside Btrfs `@` and every snapshot captures matching kernels and initramfs.
 - **Hibernation:** Dedicated swap partition (`RAM + 2G`) paired with `systemd` initramfs and the `resume` hook—no manual `resume=UUID` kernel parameter required.
-- **Editor & Shell:** `vim` (substitute `nvim` anywhere) and `zsh` as the default user shell.
+- **Editor & Shell:** `nvim` as the editor, with `zsh` as the user shell.
 
 ---
 
@@ -102,14 +102,14 @@ arch-chroot /mnt
 ln -sf /usr/share/zoneinfo/<Region>/<City> /etc/localtime
 hwclock --systohc
 
-vim /etc/locale.gen   # Uncomment: en_US.UTF-8 UTF-8
+nvim /etc/locale.gen   # Uncomment: en_US.UTF-8 UTF-8
 locale-gen
 echo "LANG=en_US.UTF-8" > /etc/locale.conf
 ```
 
 Configure console keymap:
 ```bash
-vim /etc/vconsole.conf
+nvim /etc/vconsole.conf
 ```
 ```text
 KEYMAP=us
@@ -118,7 +118,7 @@ KEYMAP=us
 Configure hostname and hosts:
 ```bash
 echo "<hostname>" > /etc/hostname
-vim /etc/hosts
+nvim /etc/hosts
 ```
 ```text
 # Static table lookup for hostnames.
@@ -133,7 +133,7 @@ Set passwords and create user with `zsh`:
 passwd
 useradd -m -G wheel -s /bin/zsh <username>
 passwd <username>
-EDITOR=vim visudo   # Uncomment: %wheel ALL=(ALL:ALL) ALL
+EDITOR=nvim visudo   # Uncomment: %wheel ALL=(ALL:ALL) ALL
 ```
 
 ---
@@ -141,7 +141,7 @@ EDITOR=vim visudo   # Uncomment: %wheel ALL=(ALL:ALL) ALL
 ## 6. Initramfs (`mkinitcpio`)
 
 ```bash
-vim /etc/mkinitcpio.conf
+nvim /etc/mkinitcpio.conf
 ```
 
 Update `MODULES` and `HOOKS` (`sd-volatile` enables writable snapshot boots; `resume` enables automatic UEFI hibernation):
@@ -172,7 +172,7 @@ chmod 750 /.snapshots
 
 Configure balanced retention limits (holds up to 47 automatic snapshots: 10 regular + 5 critical `pacman` pairs, plus 6 hourly, 7 daily, and 4 weekly timeline checkpoints):
 ```bash
-vim /etc/snapper/configs/root
+nvim /etc/snapper/configs/root
 ```
 ```ini
 NUMBER_CLEANUP="yes"
@@ -191,7 +191,7 @@ EMPTY_PRE_POST_MIN_AGE="3600"
 
 Configure `grub-btrfs` to boot snapshots with a writable RAM overlay and skip hibernation resume:
 ```bash
-vim /etc/default/grub-btrfs/config
+nvim /etc/default/grub-btrfs/config
 ```
 ```bash
 GRUB_BTRFS_SNAPSHOT_KERNEL_PARAMETERS="systemd.volatile=overlay noresume"
@@ -200,7 +200,7 @@ GRUB_BTRFS_SNAPSHOT_KERNEL_PARAMETERS="systemd.volatile=overlay noresume"
 Skip `systemd-remount-fs` during volatile snapshot boots:
 ```bash
 mkdir -p /etc/systemd/system/systemd-remount-fs.service.d
-vim /etc/systemd/system/systemd-remount-fs.service.d/override.conf
+nvim /etc/systemd/system/systemd-remount-fs.service.d/override.conf
 ```
 ```ini
 [Unit]
