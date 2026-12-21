@@ -5,11 +5,17 @@ return {
     "nvim-lua/plenary.nvim",
     { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
   },
-  config = function()
-    local telescope = require("telescope")
-    local builtin = require("telescope.builtin")
 
-    telescope.setup({
+  keys = {
+    { "<leader>sf", "<cmd>Telescope find_files<cr>", desc = "Search Files" },
+    { "<leader>sg", "<cmd>Telescope live_grep<cr>", desc = "Search Grep" },
+    { "<leader>sb", "<cmd>Telescope buffers<cr>", desc = "Search Buffers" },
+    { "<leader>sh", "<cmd>Telescope help_tags<cr>", desc = "Search Help" },
+    { "<leader>sr", "<cmd>Telescope oldfiles<cr>", desc = "Search Recent Files" },
+  },
+
+  config = function()
+    require("telescope").setup({
       defaults = {
         path_display = { "smart" },
         borderchars = {
@@ -19,12 +25,6 @@ return {
       },
     })
 
-    pcall(telescope.load_extension, "fzf")
-
-    vim.keymap.set("n", "<leader>sf", builtin.find_files, { desc = "Search files" })
-    vim.keymap.set("n", "<leader>sg", builtin.live_grep,  { desc = "Search grep" })
-    vim.keymap.set("n", "<leader>sb", builtin.buffers,    { desc = "Search buffers" })
-    vim.keymap.set("n", "<leader>sh", builtin.help_tags,  { desc = "Search help" })
-    vim.keymap.set("n", "<leader>sr", builtin.oldfiles,   { desc = "Search recent files" })
+    pcall(require("telescope").load_extension, "fzf")
   end,
 }
