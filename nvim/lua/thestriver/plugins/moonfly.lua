@@ -5,11 +5,11 @@ return {
   priority = 1000,
   config = function()
     vim.g.moonflyTransparent = true
-    vim.g.moonflyNormalFloat = true
-    vim.o.winborder          = "rounded"
-    vim.g.moonflyNormalPmenu = true
-    vim.o.pumborder          = "rounded"
     vim.g.moonflyItalics     = false
+    vim.g.moonflyNormalFloat = true
+    vim.g.moonflyNormalPmenu = true
+    vim.o.winborder          = "single"
+    vim.o.pumborder          = "single"
 
     vim.cmd.colorscheme("moonfly")
 

@@ -33,7 +33,7 @@ return {
     vim.keymap.set("n", "<C-e>", function()
       harpoon.ui:toggle_quick_menu(harpoon:list(), {
         title = " Harpoon ",
-        border = "rounded",
+        border = "single",
         title_pos = "center",
       })
     end, { desc = "Harpoon menu" })

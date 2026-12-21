@@ -9,7 +9,15 @@ return {
     local telescope = require("telescope")
     local builtin = require("telescope.builtin")
 
-    telescope.setup({ defaults = { path_display = { "smart" } } })
+    telescope.setup({
+      defaults = {
+        path_display = { "smart" },
+        borderchars = {
+          "─", "│", "─", "│",
+          "┌", "┐", "┘", "└",
+        },
+      },
+    })
 
     pcall(telescope.load_extension, "fzf")
 
