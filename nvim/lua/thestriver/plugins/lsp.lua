@@ -1,5 +1,6 @@
 return {
   "neovim/nvim-lspconfig",
+  event = { "BufReadPre", "BufNewFile" },
   config = function()
     vim.lsp.enable({
       "bashls",
@@ -14,16 +15,15 @@ return {
       "tombi",
     })
 
-    vim.api.nvim_create_autocmd("LspAttach", {
-      callback = function(args)
-        local buf = args.buf
-        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = buf, desc = "Goto Definition" })
-      end,
-    })
-
     vim.diagnostic.config({
       virtual_text = true,
       severity_sort = true,
+    })
+
+    vim.api.nvim_create_autocmd("LspAttach", {
+      callback = function(args)
+        vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = args.buf, desc = "Goto Definition" })
+      end,
     })
   end,
 }
