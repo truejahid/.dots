@@ -4,7 +4,7 @@ return {
   lazy = false,
   build = ":TSUpdate",
   config = function()
-    require("nvim-treesitter").install({
+    local parsers = {
       "bash",
       "c",
       "css",
@@ -18,11 +18,26 @@ return {
       "toml",
       "vim",
       "vimdoc",
-    })
+    }
+    require("nvim-treesitter").install(parsers)
 
     vim.api.nvim_create_autocmd("FileType", {
-      callback = function(args)
-        pcall(vim.treesitter.start, args.buf)
+      pattern = {
+        "sh",
+        "c",
+        "css",
+        "html",
+        "json",
+        "lua",
+        "markdown",
+        "python",
+        "query",
+        "toml",
+        "vim",
+        "help",
+      },
+      callback = function()
+        vim.treesitter.start()
       end,
     })
   end,
