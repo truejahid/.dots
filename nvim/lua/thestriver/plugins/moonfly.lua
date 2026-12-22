@@ -21,5 +21,10 @@ return {
 
     vim.api.nvim_set_hl(0, "FloatTitle",   { link = "TelescopeTitle" })
     vim.api.nvim_set_hl(0, "LspInfoTitle", { link = "TelescopeTitle" })
+
+    vim.api.nvim_set_hl(0, "TelescopeSelectionCaret", {
+      bg = vim.api.nvim_get_hl(0, { name = "CursorLine" }).bg,
+      update = true,
+    })
   end,
 }
