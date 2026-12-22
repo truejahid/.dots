@@ -12,6 +12,15 @@ return {
     { "<leader>sb", "<cmd>Telescope buffers<cr>", desc = "Search Buffers" },
     { "<leader>sh", "<cmd>Telescope help_tags<cr>", desc = "Search Help" },
     { "<leader>sr", "<cmd>Telescope oldfiles<cr>", desc = "Search Recent Files" },
+    {
+      "<leader>s.",
+      function()
+        require("telescope.builtin").find_files({
+          cwd = vim.fn.expand("~/.dots"),
+        })
+      end,
+      desc = "Search Dot Files",
+    }
   },
 
   config = function()
