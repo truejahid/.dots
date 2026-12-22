@@ -55,6 +55,7 @@ SHELL_PKGS=(
   tmux
   git
   github-cli
+  starship
   fzf
   neovim
   tree-sitter-cli
