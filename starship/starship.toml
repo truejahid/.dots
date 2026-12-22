@@ -56,6 +56,8 @@ symbol = " "
 symbol = " "
 
 [directory]
+truncation_length = 1
+truncate_to_repo = false
 read_only = " 󰌾"
 
 [docker_context]
