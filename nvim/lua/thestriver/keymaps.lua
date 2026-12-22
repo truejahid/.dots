@@ -12,3 +12,6 @@ vim.keymap.set("n", "n", "nzzzv", { desc = "Next search result and center" })
 vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous search result and center" })
 
 vim.keymap.set("x", "<leader>p", [["_dP]], { desc = "Paste without yanking" })
+
+vim.keymap.set("n", "<M-n>", "<cmd>cnext<CR>", { desc = "Quickfix Next" })
+vim.keymap.set("n", "<M-p>", "<cmd>cprev<CR>", { desc = "Quickfix Previous" })
