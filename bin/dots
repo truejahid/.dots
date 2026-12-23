@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-mkdir -p "$HOME/.config"
-
 link() {
-  rm -rf "$2"
-  ln -sf "$1" "$2"
+  if [ ! -e "$1" ]; then
+    echo "Not found: $1"
+  else
+    mkdir -p "$(dirname "$2")"
+    rm -rf "$2"
+    ln -sf "$1" "$2"
+  fi
 }
 
 link  "$HOME/.dots/kitty"                   "$HOME/.config/kitty"
