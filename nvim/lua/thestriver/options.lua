@@ -36,11 +36,6 @@ vim.opt.sidescrolloff = 8
 
 vim.opt.cursorline = true
 vim.opt.cursorlineopt = "line"
-vim.api.nvim_create_autocmd("ColorScheme", {
-  callback = function()
-    vim.api.nvim_set_hl(0, "CursorLineSign", { link = "SignColumn" })
-  end,
-})
 
 vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight text briefly on yank",
