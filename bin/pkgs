@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_PKGS=(
+base=(
   base
   linux
   linux-firmware
@@ -13,14 +13,14 @@ BASE_PKGS=(
   sudo
 )
 
-SNAPSHOT_PKGS=(
+snapshot=(
   snapper
   snap-pac
   grub-btrfs
   inotify-tools
 )
 
-SYSTEM_PKGS=(
+system=(
   base-devel
   linux-lts
   upower
@@ -28,12 +28,12 @@ SYSTEM_PKGS=(
   python-gobject
 )
 
-GPU_PKGS=(
+gpu=(
   mesa
   vulkan-radeon
 )
 
-AUDIO_PKGS=(
+audio=(
   pipewire
   pipewire-pulse
   pipewire-alsa
@@ -42,7 +42,7 @@ AUDIO_PKGS=(
   pavucontrol
 )
 
-FONT_PKGS=(
+font=(
   ttf-jetbrains-mono-nerd
   noto-fonts
   noto-fonts-cjk
@@ -50,7 +50,7 @@ FONT_PKGS=(
   noto-fonts-extra
 )
 
-SHELL_PKGS=(
+shell=(
   zsh
   tmux
   git
@@ -64,7 +64,7 @@ SHELL_PKGS=(
   tree
 )
 
-HYPRLAND_PKGS=(
+hyprland=(
   hyprland
   xdg-desktop-portal-hyprland
   brightnessctl
@@ -74,12 +74,12 @@ HYPRLAND_PKGS=(
   hyprsunset
 )
 
-THEME_PKGS=(
+theme=(
   papirus-icon-theme
   adw-gtk-theme
 )
 
-APP_PKGS=(
+programs=(
   firefox
   kitty
   thunar
@@ -88,7 +88,7 @@ APP_PKGS=(
   obs-studio
 )
 
-LSP_PKGS=(
+lsp=(
   bash-language-server
   shellcheck
   shfmt
@@ -103,7 +103,7 @@ LSP_PKGS=(
   tombi
 )
 
-MISC_PKGS=(
+misc=(
   xdg-user-dirs
   wl-clipboard
   slurp
@@ -113,19 +113,19 @@ MISC_PKGS=(
   swayosd
 )
 
-ALL_PKGS=(
-  "${BASE_PKGS[@]}"
-  "${SNAPSHOT_PKGS[@]}"
-  "${SYSTEM_PKGS[@]}"
-  "${GPU_PKGS[@]}"
-  "${AUDIO_PKGS[@]}"
-  "${FONT_PKGS[@]}"
-  "${SHELL_PKGS[@]}"
-  "${HYPRLAND_PKGS[@]}"
-  "${THEME_PKGS[@]}"
-  "${APP_PKGS[@]}"
-  "${LSP_PKGS[@]}"
-  "${MISC_PKGS[@]}"
+pkgs=(
+  "${base[@]}"
+  "${snapshot[@]}"
+  "${system[@]}"
+  "${gpu[@]}"
+  "${audio[@]}"
+  "${font[@]}"
+  "${shell[@]}"
+  "${hyprland[@]}"
+  "${theme[@]}"
+  "${programs[@]}"
+  "${lsp[@]}"
+  "${misc[@]}"
 )
 
-sudo pacman -Syu --needed "${ALL_PKGS[@]}"
+sudo pacman -Syu --needed "${pkgs[@]}"
