@@ -27,10 +27,7 @@ return {
     require("telescope").setup({
       defaults = {
         path_display = { "smart" },
-        borderchars = {
-          "─", "│", "─", "│",
-          "┌", "┐", "┘", "└",
-        },
+        borderchars = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
       },
       extensions = {
         fzf = {},
