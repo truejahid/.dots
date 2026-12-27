@@ -58,6 +58,7 @@ shell=(
   starship
   fzf
   neovim
+  stylua
   tree-sitter-cli
   ripgrep
   fd
