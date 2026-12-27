@@ -1,9 +1,9 @@
 return {
-  'saghen/blink.cmp',
-  version = '1.*',
+  "saghen/blink.cmp",
+  version = "1.*",
   event = { "InsertEnter", "CmdlineEnter" },
   opts = {
-    keymap = { preset = 'default' },
+    keymap = { preset = "default" },
 
     completion = {
       menu = {
@@ -31,7 +31,7 @@ return {
       },
     },
 
-    fuzzy = { implementation = "prefer_rust_with_warning" }
+    fuzzy = { implementation = "prefer_rust_with_warning" },
   },
-  opts_extend = { "sources.default" }
+  opts_extend = { "sources.default" },
 }

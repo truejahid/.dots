@@ -2,24 +2,24 @@ hl.config({
   general = {
     border_size = 1,
     col = {
-      active_border   = "rgba(c6c6c6ee)",
+      active_border = "rgba(c6c6c6ee)",
       inactive_border = "rgba(323437aa)",
     },
 
-    gaps_in  = 3,
+    gaps_in = 3,
     gaps_out = 0,
 
     layout = "dwindle",
   },
 
   decoration = {
-    rounding       = 0,
+    rounding = 0,
     rounding_power = 2,
 
-    active_opacity   = 1.0,
+    active_opacity = 1.0,
     inactive_opacity = 1.0,
 
-    blur   = { enabled = false },
+    blur = { enabled = false },
     shadow = { enabled = false },
   },
 
@@ -38,11 +38,11 @@ hl.config({
   },
 
   misc = {
-    font_family              = "JetBrainsMono Nerd Font",
-    force_default_wallpaper  = 0,
-    disable_hyprland_logo    = true,
+    font_family = "JetBrainsMono Nerd Font",
+    force_default_wallpaper = 0,
+    disable_hyprland_logo = true,
     disable_splash_rendering = true,
-    background_color         = "rgba(080808ff)",
+    background_color = "rgba(080808ff)",
   },
 
   layers = {

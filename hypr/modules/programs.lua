@@ -1,5 +1,5 @@
 return {
-  terminal    = "kitty",
+  terminal = "kitty",
   fileManager = "thunar",
-  browser     = "firefox",
+  browser = "firefox",
 }

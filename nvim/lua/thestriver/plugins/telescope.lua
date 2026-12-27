@@ -20,7 +20,7 @@ return {
         })
       end,
       desc = "Search Dot Files",
-    }
+    },
   },
 
   config = function()
