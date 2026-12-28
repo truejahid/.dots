@@ -2,8 +2,8 @@ hl.config({
   general = {
     border_size = 1,
     col = {
-      active_border = "rgba(c6c6c6ee)",
-      inactive_border = "rgba(323437aa)",
+      active_border = "rgba(c6c6c6ff)",
+      inactive_border = "rgba(323437ff)",
     },
 
     gaps_in = 3,
@@ -42,7 +42,7 @@ hl.config({
     force_default_wallpaper = 0,
     disable_hyprland_logo = true,
     disable_splash_rendering = true,
-    background_color = "rgba(080808ff)",
+    background_color = "rgba(000000ff)",
   },
 
   layers = {
