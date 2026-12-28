@@ -6,7 +6,7 @@ hl.config({
       inactive_border = "rgba(323437ff)",
     },
 
-    gaps_in = 3,
+    gaps_in = 0,
     gaps_out = 0,
 
     layout = "dwindle",
