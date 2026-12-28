@@ -78,6 +78,7 @@ hyprland=(
 theme=(
   papirus-icon-theme
   adw-gtk-theme
+  awww
 )
 
 programs=(
